@@ -197,9 +197,12 @@ with col2:
     st.plotly_chart(fig_bar, use_container_width=True)
 
 # Chart 3: Scatter Plot (Profit vs Sales)
+# Dynamically check available columns to prevent crash
+available_hover = [col for col in ['Piirkond', 'Kliendisegment', 'Kliendi segment', 'Allahindlus'] if col in filtered_df.columns]
+
 fig_scatter = px.scatter(
     filtered_df, x='Müügisumma', y='Kasum', color='Tootekategooria',
-    hover_data=['Piirkond', 'Kliendi segment', 'Allahindlus'],
+    hover_data=available_hover,
     title="Müügisumma vs Kasum igale tehingule",
     labels={'Müügisumma': 'Müügisumma (€)', 'Kasum': 'Kasum (€)', 'Tootekategooria': 'Kategooria'}
 )
